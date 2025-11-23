@@ -1,0 +1,103 @@
+[project]
+name = "AX-Advanced-Tutorial"
+version = "0.1.0"
+description = "AX Advanced Tutorial Made by Hyunjun Jeon"
+readme = "README.md"
+authors = [
+    { name="Hyunjun Jeon", email="jeonhj920@gmail.com" },
+]
+requires-python = ">=3.13"
+dependencies = [
+    "a2a-sdk[all]>=0.3.11",
+    "arxiv>=2.3.0",
+    "chonkie>=1.4.1",
+    "deepagents>=0.2.5",
+    "deepeval>=3.7.0",
+    "docling>=2.61.2",
+    "langchain>=1.0.2",
+    "langchain-anthropic>=1.0.0",
+    "langchain-community>=0.4.1",
+    "langchain-mcp-adapters>=0.1.12",
+    "langchain-neo4j>=0.6.0",
+    "langchain-openai>=1.0.1",
+    "langchain-qdrant>=1.1.0",
+    "langchain-tavily>=0.2.12",
+    "langfuse>=3.9.3",
+    "langgraph>=1.0.1",
+    "langgraph-checkpoint-postgres>=3.0.0",
+    "langgraph-checkpoint-redis>=0.1.2",
+    "langgraph-cli[inmem]>=0.4.7",
+    "llama-parse>=0.6.79",
+    "matplotlib>=3.10.7",
+    "mcp>=1.21.0",
+    "notebook>=7.4.7",
+    "pandas>=2.3.3",
+    "pymupdf4llm>=0.2.0",
+    "python-dotenv>=1.2.1",
+]
+
+[dependency-groups]
+dev = [
+    "ipykernel>=7.1.0",
+    "mypy>=1.18.2",
+    "ruff>=0.14.5",
+]
+
+[tool.mypy]
+# Python 버전
+python_version = "3.13"
+
+# 엄격한 타입 체킹 활성화 (일부 완화)
+check_untyped_defs = true
+disallow_untyped_defs = true
+disallow_incomplete_defs = true
+disallow_untyped_calls = false  # 외부 라이브러리 호출 허용
+no_implicit_optional = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+warn_no_return = true
+warn_return_any = false  # Any 반환 경고 비활성화
+warn_unreachable = true
+strict_equality = true
+disallow_any_generics = false  # 제네릭 타입 파라미터 누락 허용
+
+# 외부 라이브러리에 대한 설정
+ignore_missing_imports = true
+
+# 오류 출력 형식
+show_error_codes = true
+show_column_numbers = true
+pretty = true
+
+# 캐시 디렉토리
+cache_dir = ".mypy_cache"
+
+# 점진적 타입 체킹을 위한 설정
+# 필요시 특정 모듈에 대해 체크를 완화할 수 있음
+[[tool.mypy.overrides]]
+module = "tests.*"
+disallow_untyped_defs = false
+
+[[tool.mypy.overrides]]
+module = "langchain.*"
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = "langchain_classic.*"
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = "langchain_community.*"
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = "langchain_openai.*"
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = "langchain_core.*"
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = "langchain_text_splitters.*"
+ignore_missing_imports = true

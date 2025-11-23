@@ -1,0 +1,140 @@
+# Ruff 설정 파일
+# 문서: https://docs.astral.sh/ruff/configuration/
+
+# 제외할 디렉토리 패턴
+exclude = [
+    ".bzr",
+    ".direnv",
+    ".eggs",
+    ".git",
+    ".git-rewrite",
+    ".hg",
+    ".ipynb_checkpoints",
+    ".mypy_cache",
+    ".nox",
+    ".pants.d",
+    ".pyenv",
+    ".pytest_cache",
+    ".pytype",
+    ".ruff_cache",
+    ".svn",
+    ".tox",
+    ".venv",
+    ".vscode",
+    "__pypackages__",
+    "_build",
+    "buck-out",
+    "build",
+    "dist",
+    "node_modules",
+    "site-packages",
+    "venv",
+]
+
+# Black과 동일한 라인 길이
+line-length = 88
+indent-width = 4
+
+# Python 3.13 타겟
+target-version = "py313"
+
+[lint]
+# 활성화할 규칙 세트
+select = [
+    "E",      # pycodestyle errors
+    "W",      # pycodestyle warnings
+    "F",      # Pyflakes
+    "I",      # isort (import 정렬)
+    "N",      # pep8-naming
+    "D",      # pydocstyle (docstring)
+    "UP",     # pyupgrade (최신 Python 문법)
+    "ANN",    # flake8-annotations (타입 힌트)
+    "ASYNC",  # flake8-async
+    "S",      # flake8-bandit (보안)
+    "B",      # flake8-bugbear
+    "A",      # flake8-builtins
+    "COM",    # flake8-commas
+    "C4",     # flake8-comprehensions
+    "DTZ",    # flake8-datetimez
+    "T10",    # flake8-debugger
+    "EM",     # flake8-errmsg
+    "EXE",    # flake8-executable
+    "ISC",    # flake8-implicit-str-concat
+    "ICN",    # flake8-import-conventions
+    "G",      # flake8-logging-format
+    "INP",    # flake8-no-pep420
+    "PIE",    # flake8-pie
+    "T20",    # flake8-print
+    "PYI",    # flake8-pyi
+    "PT",     # flake8-pytest-style
+    "Q",      # flake8-quotes
+    "RSE",    # flake8-raise
+    "RET",    # flake8-return
+    "SLF",    # flake8-self
+    "SIM",    # flake8-simplify
+    "TID",    # flake8-tidy-imports
+    "TCH",    # flake8-type-checking
+    "ARG",    # flake8-unused-arguments
+    "PTH",    # flake8-use-pathlib
+    "ERA",    # eradicate (주석 처리된 코드)
+    "PD",     # pandas-vet
+    "PGH",    # pygrep-hooks
+    "PL",     # Pylint
+    "TRY",    # tryceratops
+    "FLY",    # flynt
+    "NPY",    # NumPy-specific
+    "PERF",   # Perflint
+    "RUF",    # Ruff-specific
+]
+
+# 무시할 규칙
+ignore = [
+    "D100",   # Missing docstring in public module
+    "D104",   # Missing docstring in public package
+    "ANN101", # Missing type annotation for self in method
+    "ANN102", # Missing type annotation for cls in classmethod
+    "ANN401", # Dynamically typed expressions (Any) are disallowed
+    "S101",   # Use of assert detected (pytest에서 필요)
+    "PLR0913", # Too many arguments to function call
+    "PLR2004", # Magic value used in comparison
+    "COM812", # Trailing comma missing (formatter와 충돌 가능)
+    "ISC001", # Implicitly concatenated string literals (formatter와 충돌 가능)
+]
+
+# 자동 수정 가능한 규칙
+fixable = ["ALL"]
+unfixable = []
+
+# 밑줄로 시작하는 변수는 unused 허용
+dummy-variable-rgx = "^(_+|(_+[a-zA-Z0-9_]*[a-zA-Z0-9]+?))$"
+
+[lint.per-file-ignores]
+# 테스트 파일은 일부 규칙 무시
+"**/tests/**/*.py" = ["S101", "PLR2004", "ANN"]
+# __init__.py는 일부 규칙 무시
+"**/__init__.py" = ["D104", "F401"]
+# Jupyter notebooks는 print 허용
+"*.ipynb" = ["T20"]
+
+[lint.pydocstyle]
+# Google 스타일 docstring 사용
+convention = "google"
+
+[lint.isort]
+# import 정렬 설정
+force-single-line = false
+force-sort-within-sections = false
+lines-after-imports = 2
+known-first-party = ["rag"]
+
+[format]
+# Black과 동일한 스타일
+quote-style = "double"
+indent-style = "space"
+skip-magic-trailing-comma = false
+line-ending = "auto"
+
+# docstring 내 코드 포맷팅 활성화
+docstring-code-format = true
+docstring-code-line-length = "dynamic"
+
